@@ -1,0 +1,277 @@
+{
+  "run": {
+    "started_at": "2026-12-16T10:46:50+00:00",
+    "finished_at": "2026-12-16T10:48:46+00:00",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "targets": [
+      "postman.com",
+      "supabase.com",
+      "vapi.ai"
+    ],
+    "totals": {
+      "llm_calls": 0,
+      "search_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  "results": [
+    {
+      "domain": "postman.com",
+      "status": "failed",
+      "company_overview": null,
+      "target_audience": null,
+      "contact_emails": [],
+      "leadership": [],
+      "data_confidence_score": 0.0,
+      "confidence_details": {},
+      "pages": [
+        {
+          "url": "https://postman.com",
+          "final_url": "https://www.postman.com/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 457774,
+          "clean_chars": 3148
+        },
+        {
+          "url": "https://www.postman.com/solutions/partner-api-management",
+          "final_url": "https://www.postman.com/solutions/partner-api-management/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 446006,
+          "clean_chars": 6834
+        },
+        {
+          "url": "https://www.postman.com/company/about-postman",
+          "final_url": "https://www.postman.com/company/about-postman/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 336212,
+          "clean_chars": 3953
+        },
+        {
+          "url": "https://www.postman.com/company/contact-sales",
+          "final_url": "https://www.postman.com/company/contact-sales/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 327706,
+          "clean_chars": 359
+        },
+        {
+          "url": "https://www.postman.com/pricing",
+          "final_url": "https://www.postman.com/pricing/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 1182802,
+          "clean_chars": 8955
+        },
+        {
+          "url": "https://www.postman.com/company/contact-us",
+          "final_url": "https://www.postman.com/company/contact-us/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 314579,
+          "clean_chars": 1093
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "search_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0
+      },
+      "errors": [
+        "follow-up page selection failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      ],
+      "scraped_at": "2026-12-16T10:47:09+00:00",
+      "duration_seconds": 64.9
+    },
+    {
+      "domain": "supabase.com",
+      "status": "failed",
+      "company_overview": null,
+      "target_audience": null,
+      "contact_emails": [],
+      "leadership": [],
+      "data_confidence_score": 0.0,
+      "confidence_details": {},
+      "pages": [
+        {
+          "url": "https://supabase.com",
+          "final_url": "https://supabase.com/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 410904,
+          "clean_chars": 7450
+        },
+        {
+          "url": "https://supabase.com/solutions/innovation-teams",
+          "final_url": "https://supabase.com/solutions/innovation-teams",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 318095,
+          "clean_chars": 8990
+        },
+        {
+          "url": "https://supabase.com/company",
+          "final_url": "https://supabase.com/company",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 217876,
+          "clean_chars": 2350
+        },
+        {
+          "url": "https://supabase.com/contact-us",
+          "final_url": "https://supabase.com/contact-us",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 108702,
+          "clean_chars": 1396
+        },
+        {
+          "url": "https://supabase.com/pricing",
+          "final_url": "https://supabase.com/pricing",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 436315,
+          "clean_chars": 8996
+        },
+        {
+          "url": "https://supabase.com/support",
+          "final_url": "https://supabase.com/support",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 119873,
+          "clean_chars": 602
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "search_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0
+      },
+      "errors": [
+        "follow-up page selection failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      ],
+      "scraped_at": "2026-12-16T10:47:09+00:00",
+      "duration_seconds": 54.2
+    },
+    {
+      "domain": "vapi.ai",
+      "status": "failed",
+      "company_overview": null,
+      "target_audience": null,
+      "contact_emails": [],
+      "leadership": [],
+      "data_confidence_score": 0.0,
+      "confidence_details": {},
+      "pages": [
+        {
+          "url": "https://vapi.ai",
+          "final_url": "https://vapi.ai/",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 4587789,
+          "clean_chars": 2748
+        },
+        {
+          "url": "https://vapi.ai/custom-agents/automated-sales-team-performance-reports",
+          "final_url": "https://vapi.ai/custom-agents/automated-sales-team-performance-reports",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 581725,
+          "clean_chars": 3251
+        },
+        {
+          "url": "https://vapi.ai/vapicon-2026-speaker-submissions",
+          "final_url": "https://vapi.ai/vapicon-2026-speaker-submissions",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 169609,
+          "clean_chars": 1189
+        },
+        {
+          "url": "https://vapi.ai/support",
+          "final_url": "https://vapi.ai/support",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 314454,
+          "clean_chars": 1756
+        },
+        {
+          "url": "https://vapi.ai/pricing",
+          "final_url": "https://vapi.ai/pricing",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 291914,
+          "clean_chars": 4720
+        },
+        {
+          "url": "https://vapi.ai/custom-agents/contact-update-agent",
+          "final_url": "https://vapi.ai/custom-agents/contact-update-agent",
+          "status": 200,
+          "method": "playwright",
+          "ok": true,
+          "error": null,
+          "raw_chars": 584207,
+          "clean_chars": 3004
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "search_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0
+      },
+      "errors": [
+        "follow-up page selection failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+        "NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+      ],
+      "scraped_at": "2026-12-16T10:48:03+00:00",
+      "duration_seconds": 42.5
+    }
+  ]
+}
