@@ -58,9 +58,11 @@ def collect_facts(pages: list[CleanedPage]) -> Facts:
     return f
 
 
-def build_context(domain: str, pages: list[CleanedPage], facts: Facts, settings: Settings) -> str:
+def build_context(
+    domain: str, pages: list[CleanedPage], facts: Facts, settings: Settings, max_total_chars: Optional[int] = None
+) -> str:
     parts = [f"Company domain: {domain}\n"]
-    budget = settings.max_total_chars
+    budget = settings.max_total_chars if max_total_chars is None else max_total_chars
     for p in pages:  # homepage is first; later pages get whatever budget remains
         if budget <= 500:
             break
@@ -127,14 +129,29 @@ async def extract_company(
     source: str = "website",
 ) -> tuple[CompanyIntelLLM, list[str], list[Leader], Facts]:
     facts = collect_facts(pages)
-    raw = await structured_call(
-        llm, CompanyIntelLLM,
-        system=SYSTEM_PROMPT,
-        user=build_context(domain, pages, facts, settings),
-        tool_name="record_company_intel",
-        tool_description="Record the structured intelligence extracted about the company.",
-        tracker=tracker,
-    )
+    try:
+        raw = await structured_call(
+            llm, CompanyIntelLLM,
+            system=SYSTEM_PROMPT,
+            user=build_context(domain, pages, facts, settings),
+            tool_name="record_company_intel",
+            tool_description="Record the structured intelligence extracted about the company.",
+            tracker=tracker,
+        )
+    except Exception as exc:
+        msg = str(exc).lower()
+        if any(tok in msg for tok in ("413", "too large", "rate_limit_exceeded", "context_length", "tokens per minute")):
+            reduced = max(6000, settings.max_total_chars // 2)
+            raw = await structured_call(
+                llm, CompanyIntelLLM,
+                system=SYSTEM_PROMPT,
+                user=build_context(domain, pages, facts, settings, max_total_chars=reduced),
+                tool_name="record_company_intel",
+                tool_description="Record the structured intelligence extracted about the company.",
+                tracker=tracker,
+            )
+        else:
+            raise
     emails = verify_emails(raw.contact_emails, facts.emails)
     leaders = verify_leaders(raw.leadership, {x["url"] for x in facts.people}, facts.people, source)
     return raw, emails, leaders, facts

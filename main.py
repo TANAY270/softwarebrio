@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("-d", "--domains", nargs="+", help="company domains (default: the 3 assignment targets)")
     ap.add_argument("-i", "--input", help="text file with one domain per line")
     ap.add_argument("-o", "--output", default="output.json")
-    ap.add_argument("--provider", choices=["anthropic", "openai", "groq", "together", "ollama"])
+    ap.add_argument("--provider", choices=["anthropic", "openai", "gemini", "groq", "together", "ollama"])
     ap.add_argument("--model")
     ap.add_argument("--max-pages", type=int, help="pages per domain including the homepage (default 6)")
     ap.add_argument("--concurrency", type=int, help="domains processed in parallel (default 2)")

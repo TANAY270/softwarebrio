@@ -13,6 +13,7 @@ load_dotenv()
 DEFAULT_MODELS = {
     "anthropic": "claude-haiku-4-5",
     "openai": "gpt-4o-mini",
+    "gemini": "gemini-2.5-flash",
     "groq": "openai/gpt-oss-120b",
     "together": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
     "ollama": "llama3.1",
@@ -20,11 +21,13 @@ DEFAULT_MODELS = {
 KEY_ENV = {
     "anthropic": "ANTHROPIC_API_KEY",
     "openai": "OPENAI_API_KEY",
+    "gemini": "GEMINI_API_KEY",
     "groq": "GROQ_API_KEY",
     "together": "TOGETHER_API_KEY",
     "ollama": "OLLAMA_API_KEY",
 }
 BASE_URLS = {
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/",
     "groq": "https://api.groq.com/openai/v1",
     "together": "https://api.together.xyz/v1",
     "ollama": "http://127.0.0.1:11434/v1",
@@ -72,6 +75,8 @@ def load_settings(**overrides) -> Settings:
     if provider not in DEFAULT_MODELS:
         raise ValueError(f"Unsupported LLM_PROVIDER '{provider}'. Use: {', '.join(DEFAULT_MODELS)}")
     api_key = os.getenv(KEY_ENV[provider])
+    if provider == "gemini" and not api_key:
+        api_key = os.getenv("GOOGLE_API_KEY")
     if provider == "ollama" and not api_key:
         api_key = "ollama"  # local server does not check the key; the OpenAI client requires one
     base_url = os.getenv("OLLAMA_BASE_URL") if provider == "ollama" else None

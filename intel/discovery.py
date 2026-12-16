@@ -37,7 +37,7 @@ def score_url(url: str, anchor_text: str = "") -> Optional[tuple[str, float]]:
     if not path or path.endswith(SKIP_EXT):
         return None
     segs = path.split("/")
-    if len(segs) > 2 or segs[0] in SKIP_FIRST_SEGMENT:
+    if len(segs) > 2 or any(seg in SKIP_FIRST_SEGMENT for seg in segs):
         return None
     text = anchor_text.strip().lower()
     best: Optional[tuple[str, float]] = None
@@ -133,7 +133,7 @@ def internal_links(base_url: str, html: str, limit: int = 30) -> list[tuple[str,
         if path.endswith(SKIP_EXT):
             continue
         segs = [s for s in path.strip("/").split("/") if s]
-        if not segs or len(segs) > 3 or segs[0] in SKIP_FIRST_SEGMENT:
+        if not segs or len(segs) > 3 or any(seg in SKIP_FIRST_SEGMENT for seg in segs):
             continue
         seen.add(url)
         out.append((url, a.get_text(" ", strip=True)[:80]))

@@ -41,6 +41,7 @@ def test_score_url():
     assert score_url("https://acme.com/about-us")[0] == "about"
     assert score_url("https://acme.com/blog/about-us") is None
     assert score_url("https://acme.com/docs/pricing") is None
+    assert score_url("https://acme.com/company/careers") is None
     assert score_url("https://acme.com/logo.png") is None
 
 

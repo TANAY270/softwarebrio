@@ -114,3 +114,20 @@ def test_search_fallback_when_site_is_blocked():
     assert any("fell back" in err for err in result.errors)
     assert result.usage.search_calls >= 1
     assert 0 < result.data_confidence_score <= 0.4
+
+
+class TooLargeOnceLLM(FakeLLM):
+    async def call_tool(self, *, system, user, tool_name, tool_description, schema):
+        if self.calls == 0:
+            self.calls += 1
+            raise RuntimeError("Error code: 413 - Request too large (rate_limit_exceeded)")
+        return await super().call_tool(
+            system=system, user=user, tool_name=tool_name, tool_description=tool_description, schema=schema
+        )
+
+
+def test_context_shrink_retry_on_413():
+    llm = TooLargeOnceLLM()
+    result = run(["acme.com"], llm)[0]
+    assert result.status == "success"
+    assert llm.calls == 2
