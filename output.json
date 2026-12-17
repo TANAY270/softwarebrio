@@ -1,145 +1,29 @@
 {
   "run": {
-    "started_at": "2026-12-16T11:01:45+00:00",
-    "finished_at": "2026-12-16T11:04:31+00:00",
+    "started_at": "2026-12-16T11:11:29+00:00",
+    "finished_at": "2026-12-16T11:13:44+00:00",
     "provider": "gemini",
     "model": "gemini-2.5-flash",
     "targets": [
-      "postman.com",
-      "supabase.com",
-      "vapi.ai"
+      "stripe.com",
+      "notion.so"
     ],
     "totals": {
-      "llm_calls": 5,
+      "llm_calls": 4,
       "search_calls": 2,
-      "input_tokens": 21593,
-      "output_tokens": 676,
+      "input_tokens": 14226,
+      "output_tokens": 333,
       "estimated_cost_usd": null
     }
   },
   "results": [
     {
-      "domain": "postman.com",
+      "domain": "stripe.com",
       "status": "success",
-      "company_overview": "Postman is an API platform that simplifies each step of the API lifecycle and streamlines collaboration for building and using APIs. It provides comprehensive tools for API development, testing, management, and AI-native agent integration, catering to over 50 million developers and enterprises worldwide.",
-      "target_audience": "Software developers, engineering teams, and enterprises building, testing, managing, and distributing APIs and AI agents.",
+      "company_overview": "Stripe is a financial services platform that helps businesses accept payments, build flexible billing models, and manage money movement. It provides programmable financial infrastructure and tools for global commerce.",
+      "target_audience": "Businesses of all sizes, from solo founders to global enterprises, looking to accept payments, manage subscriptions, and implement financial infrastructure.",
       "contact_emails": [
-        "info@postman.com",
-        "info-jp@postman.com",
-        "help@postman.com"
-      ],
-      "leadership": [
-        {
-          "name": "Abhinav Asthana",
-          "title": "CEO/Co-Founder",
-          "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
-          "source": "website"
-        },
-        {
-          "name": "Ankit Sobti",
-          "title": "Co-Founder",
-          "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
-          "source": "website"
-        },
-        {
-          "name": "Abhijit Kane",
-          "title": "Co-Founder",
-          "linkedin_url": "https://www.linkedin.com/in/abhijitkane",
-          "source": "website"
-        }
-      ],
-      "data_confidence_score": 1.0,
-      "confidence_details": {
-        "llm_self_estimate": 1.0,
-        "completeness_heuristic": 1.0,
-        "pages_fetched_ok": 6,
-        "search_only_fallback": false,
-        "llm_rationale": "The website provides clear, comprehensive details including founders, official offices, pricing, contact emails, and structured data confirming organizational details."
-      },
-      "pages": [
-        {
-          "url": "https://postman.com",
-          "final_url": "https://www.postman.com/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 441977,
-          "clean_chars": 3155
-        },
-        {
-          "url": "https://www.postman.com/company/press-media",
-          "final_url": "https://www.postman.com/company/press-media/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 364174,
-          "clean_chars": 8424
-        },
-        {
-          "url": "https://www.postman.com/pricing",
-          "final_url": "https://www.postman.com/pricing/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 1189884,
-          "clean_chars": 8955
-        },
-        {
-          "url": "https://www.postman.com/company/about-postman",
-          "final_url": "https://www.postman.com/company/about-postman/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 334513,
-          "clean_chars": 3953
-        },
-        {
-          "url": "https://www.postman.com/company/contact-sales",
-          "final_url": "https://www.postman.com/company/contact-sales/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 326197,
-          "clean_chars": 359
-        },
-        {
-          "url": "https://www.postman.com/company/contact-us",
-          "final_url": "https://www.postman.com/company/contact-us/",
-          "status": 200,
-          "method": "playwright",
-          "ok": true,
-          "error": null,
-          "raw_chars": 314819,
-          "clean_chars": 1093
-        }
-      ],
-      "usage": {
-        "llm_calls": 1,
-        "search_calls": 0,
-        "input_tokens": 9020,
-        "output_tokens": 297,
-        "estimated_cost_usd": null
-      },
-      "errors": [],
-      "scraped_at": "2026-12-16T11:01:46+00:00",
-      "duration_seconds": 61.9
-    },
-    {
-      "domain": "supabase.com",
-      "status": "success",
-      "company_overview": "Supabase is a Postgres development platform that provides developers with a full relational database, authentication, instant APIs, edge functions, storage, and vector embeddings. It serves as an open-source alternative to Firebase, enabling applications to scale from hobby projects to millions of users.",
-      "target_audience": "Developers and engineering teams building production-grade web and mobile applications.",
-      "contact_emails": [
-        "legal@supabase.com",
-        "privacy@supabase.com",
-        "abuse@supabase.com",
-        "security@supabase.com",
-        "help-events@supabase.com"
+        "sales@stripe.com"
       ],
       "leadership": [],
       "data_confidence_score": 0.75,
@@ -148,177 +32,160 @@
         "completeness_heuristic": 0.6,
         "pages_fetched_ok": 6,
         "search_only_fallback": false,
-        "llm_rationale": "All required information (overview, audience, emails) is directly sourced from the scraped pages with high confidence, although no leadership LinkedIn links were explicitly provided in the link list."
+        "llm_rationale": "The company overview and target audience are clearly stated across multiple pages. No valid leadership names with matching LinkedIn links were present in the source text or list, so leadership is empty. Generic contact emails are captured from the extracted list."
       },
       "pages": [
         {
-          "url": "https://supabase.com",
-          "final_url": "https://supabase.com/",
+          "url": "https://stripe.com",
+          "final_url": "https://stripe.com/in",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 1124880,
-          "clean_chars": 7450
+          "raw_chars": 564774,
+          "clean_chars": 8972
         },
         {
-          "url": "https://supabase.com/company",
-          "final_url": "https://supabase.com/company",
+          "url": "https://stripe.com/in/about",
+          "final_url": "https://stripe.com/in/about",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 220700,
-          "clean_chars": 2350
+          "raw_chars": 58666,
+          "clean_chars": 2083
         },
         {
-          "url": "https://supabase.com/support",
-          "final_url": "https://supabase.com/support",
+          "url": "https://stripe.com/in/pricing",
+          "final_url": "https://stripe.com/in/pricing",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 117489,
-          "clean_chars": 602
+          "raw_chars": 173835,
+          "clean_chars": 7095
         },
         {
-          "url": "https://supabase.com/pricing",
-          "final_url": "https://supabase.com/pricing",
+          "url": "https://stripe.com/in/support-plans",
+          "final_url": "https://stripe.com/in/support-plans",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 436315,
-          "clean_chars": 8996
+          "raw_chars": 600425,
+          "clean_chars": 7918
         },
         {
-          "url": "https://supabase.com/contact/sales",
-          "final_url": "https://supabase.com/contact/sales",
+          "url": "https://stripe.com/team",
+          "final_url": "https://stripe.com/in",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 134636,
-          "clean_chars": 450
+          "raw_chars": 457647,
+          "clean_chars": 8949
         },
         {
-          "url": "https://supabase.com/contact-us",
-          "final_url": "https://supabase.com/contact-us",
+          "url": "https://stripe.com/contact",
+          "final_url": "https://stripe.com/in/contact",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 108133,
-          "clean_chars": 1396
+          "raw_chars": 333269,
+          "clean_chars": 491
         }
       ],
       "usage": {
         "llm_calls": 2,
         "search_calls": 1,
-        "input_tokens": 7823,
-        "output_tokens": 204,
+        "input_tokens": 8051,
+        "output_tokens": 174,
         "estimated_cost_usd": null
       },
       "errors": [],
-      "scraped_at": "2026-12-16T11:01:46+00:00",
-      "duration_seconds": 57.8
+      "scraped_at": "2026-12-16T11:11:30+00:00",
+      "duration_seconds": 134.1
     },
     {
-      "domain": "vapi.ai",
+      "domain": "notion.so",
       "status": "success",
-      "company_overview": "Vapi provides a developer platform to build, test, and deploy advanced conversational voice AI agents at scale. The platform handles telephony, orchestration, and infrastructure so developers can ship voice applications quickly.",
-      "target_audience": "Developers and enterprises building conversational voice AI applications and customer support agents.",
+      "company_overview": "Notion provides an all-in-one AI workspace where teams manage docs, projects, wikis, and custom AI agents. It integrates company knowledge and external tools to help teams collaborate and ship projects faster.",
+      "target_audience": "Teams and enterprises of all sizes looking to unify documentation, project management, and AI collaboration workflows.",
       "contact_emails": [
-        "support@vapi.ai"
+        "team@makenotion.com"
       ],
-      "leadership": [
-        {
-          "name": "Jason Mitura",
-          "title": "VP of Software Development",
-          "linkedin_url": null,
-          "source": "website"
-        }
-      ],
-      "data_confidence_score": 0.79,
+      "leadership": [],
+      "data_confidence_score": 0.75,
       "confidence_details": {
         "llm_self_estimate": 0.9,
-        "completeness_heuristic": 0.68,
-        "pages_fetched_ok": 6,
+        "completeness_heuristic": 0.6,
+        "pages_fetched_ok": 5,
         "search_only_fallback": false,
-        "llm_rationale": "The website provides detailed information about the product offerings, pricing, target audience, features, and support tiers, though specific leadership and team pages are minimal."
+        "llm_rationale": "Comprehensive pricing, features, and product description pages are available, though no specific leadership names or LinkedIn URLs were found in the text."
       },
       "pages": [
         {
-          "url": "https://vapi.ai",
-          "final_url": "https://vapi.ai/",
+          "url": "https://notion.so",
+          "final_url": "https://www.notion.com/",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 4575975,
-          "clean_chars": 2743
+          "raw_chars": 415844,
+          "clean_chars": 1872
         },
         {
-          "url": "https://vapi.ai/vapicon-2026-speaker-submissions",
-          "final_url": "https://vapi.ai/vapicon-2026-speaker-submissions",
+          "url": "https://www.notion.com/teams",
+          "final_url": "https://www.notion.com/teams",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 169651,
-          "clean_chars": 1189
+          "raw_chars": 175314,
+          "clean_chars": 5592
         },
         {
-          "url": "https://vapi.ai/support",
-          "final_url": "https://vapi.ai/support",
+          "url": "https://www.notion.com/about",
+          "final_url": "https://www.notion.com/about",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 314092,
-          "clean_chars": 1749
+          "raw_chars": 79830,
+          "clean_chars": 3125
         },
         {
-          "url": "https://vapi.ai/pricing",
-          "final_url": "https://vapi.ai/pricing",
+          "url": "https://www.notion.com/contact-sales",
+          "final_url": "https://www.notion.com/contact-sales",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 291914,
-          "clean_chars": 4720
+          "raw_chars": 43709,
+          "clean_chars": 23
         },
         {
-          "url": "https://vapi.ai/vapicon-2026/speaker-submission",
-          "final_url": "https://www.vapicon.ai/speaker-submission",
-          "status": 200,
-          "method": "httpx",
-          "ok": true,
-          "error": null,
-          "raw_chars": 344838,
-          "clean_chars": 1614
-        },
-        {
-          "url": "https://vapi.ai/sales",
-          "final_url": "https://vapi.ai/sales",
+          "url": "https://www.notion.com/pricing",
+          "final_url": "https://www.notion.com/pricing",
           "status": 200,
           "method": "playwright",
           "ok": true,
           "error": null,
-          "raw_chars": 326615,
-          "clean_chars": 494
+          "raw_chars": 411841,
+          "clean_chars": 8911
         }
       ],
       "usage": {
         "llm_calls": 2,
         "search_calls": 1,
-        "input_tokens": 4750,
-        "output_tokens": 175,
+        "input_tokens": 6175,
+        "output_tokens": 159,
         "estimated_cost_usd": null
       },
       "errors": [],
-      "scraped_at": "2026-12-16T11:02:44+00:00",
-      "duration_seconds": 107.5
+      "scraped_at": "2026-12-16T11:11:30+00:00",
+      "duration_seconds": 41.0
     }
   ]
 }

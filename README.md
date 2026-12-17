@@ -36,7 +36,8 @@ Edit `.env` and set one provider key. `LLM_PROVIDER` chooses the client:
 | --- | --- | --- |
 | `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-4-5` |
 | `openai` | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| `groq` | `GROQ_API_KEY` | `llama-3.3-70b-versatile` |
+| `gemini` | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `gemini-2.5-flash` |
+| `groq` | `GROQ_API_KEY` | `openai/gpt-oss-120b` |
 | `together` | `TOGETHER_API_KEY` | `meta-llama/Llama-3.3-70B-Instruct-Turbo` |
 | `ollama` | none (local) | `llama3.1` |
 
@@ -50,7 +51,7 @@ Override the model with `LLM_MODEL`. It has to support tool calling. For a model
 python main.py
 python main.py -d stripe.com notion.so
 python main.py -i domains.txt -o output/custom.json
-python main.py --provider groq --model llama-3.3-70b-versatile -v
+python main.py --provider groq --model openai/gpt-oss-120b -v
 ```
 
 `domains.txt` is one domain per line. Lines starting with `#` are ignored.
@@ -71,6 +72,12 @@ The run writes `output.json`. One bad domain is recorded as `failed` or `partial
 - `errors` — timeouts, 404s, bot blocks, and other non-fatal problems
 
 Emails and LinkedIn URLs the model invents are dropped. A LinkedIn URL is kept only when that exact URL was on the page or in a search result and it matches the person.
+
+## Bonus Features
+
+- **Search Integration (`intel/search.py`, `intel/pipeline.py`):** Uses Tavily (`TAVILY_API_KEY`) or falls back to DuckDuckGo (`html.duckduckgo.com` / `lite.duckduckgo.com`) when `TAVILY_API_KEY` is unset. If leadership or LinkedIn URLs are missing after website scraping, `_enrich_leadership()` searches for company leadership and runs `site:linkedin.com/in` lookups for up to 5 leaders, accepting URLs only when the person's first and last name match the result URL or title. Also powers snippet fallback (`_search_only_pages()`) when a homepage cannot be reached.
+- **Custom Dynamic Navigation & Tool-Calling Loops (`intel/pipeline.py`, `intel/extractor.py`, `intel/llm.py`):** Uses custom forced tool-calling loops (without external frameworks such as LangGraph or Browser-Use). When the initial crawl finds no LinkedIn profiles, `_maybe_follow_up()` lets the LLM pick up to 2 additional same-site homepage links via `choose_pages` (`NextPagesLLM`), dropping any URL outside the allowed candidate list. `structured_call()` also retries schema/JSON errors with Pydantic validation feedback, and `extract_company()` halves context size and retries on `413`/TPM limit errors.
+- **Per-Domain Token & Cost Tracking (`intel/cost.py`, `intel/config.py`):** `CostTracker` logs `llm_calls`, `search_calls`, `input_tokens`, `output_tokens`, and `estimated_cost_usd` per scraped domain (written under `usage` in `output.json`) and sums run-wide totals under `run.totals`. Costs are calculated from `PRICING_PER_MTOK` or custom `LLM_PRICE_IN_PER_MTOK` / `LLM_PRICE_OUT_PER_MTOK` values (`null` if pricing is not configured for the active model).
 
 ## How it works
 
